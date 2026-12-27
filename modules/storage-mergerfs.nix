@@ -30,7 +30,6 @@ in
       "defaults"
       "allow_other"
       "never-forget-nodes=true"
-      "inodecalc=path-hash"
       "cache.files=auto-full"
       "dropcacheonclose=true"
       "category.create=epmfs"
