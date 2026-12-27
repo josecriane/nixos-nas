@@ -108,8 +108,10 @@ in
 
         exit_code=0
         for dev in $(lsblk -dno NAME,TYPE | awk '$2=="disk"{print "/dev/"$1}'); do
-          if ! out=$(smartctl -H "$dev" 2>&1); then
-            echo "ERROR: smartctl failed on $dev"
+          rc=0
+          out=$(smartctl -H "$dev" 2>&1) || rc=$?
+          if [ "$((rc & 7))" -ne 0 ]; then
+            echo "ERROR: smartctl failed on $dev (exit code $rc)"
             exit_code=1
             continue
           fi
