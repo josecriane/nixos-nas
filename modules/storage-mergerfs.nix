@@ -29,7 +29,8 @@ in
     options = [
       "defaults"
       "allow_other"
-      "use_ino"
+      "never-forget-nodes=true"
+      "inodecalc=path-hash"
       "cache.files=auto-full"
       "dropcacheonclose=true"
       "category.create=epmfs"

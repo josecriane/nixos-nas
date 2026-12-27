@@ -101,6 +101,7 @@ in
             pkgs.smartmontools
             pkgs.coreutils
             pkgs.gnugrep
+            pkgs.gawk
             pkgs.util-linux
           ]
         }:$PATH
